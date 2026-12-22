@@ -1,0 +1,52 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Budget Planner</h1>
+    <form action="" method="post">
+        <p><label for="income">Доход</label></p>
+        <input type="number" name="income" required = "required" min="0" value="@ViewData["Income"]" id="income"/>
+        <p><label for="expenses">Прочие рассходы</label></p>
+        <input type="number" name="expenses" required = "required" min="0" value="@ViewData["Expenses"]" id="expenses"/>
+        <p><label for="foodExpenses">Расходы на еду</label></p>
+        <input type="number" name="foodExpenses" min="0" for = "foodExpenses" id="foodExpenses"/>
+        <p><label for="transportExpenses">Транспорт</label></p>
+        <input type="number" name="transportExpenses" min="0" for = "transportExpenses" id="transportExpenses"/>
+        <p><label for="savings">Накопления</label></p>
+        <input type="number" name="savings" required = "required" min="0" value="@ViewData["Savings"]" id="savings"/> <br>
+    <button type="submit">Расчитать </button>
+    </form>
+    @if (ViewData["Error"] != null)
+    {
+        <p style="color:red;">@ViewData["Error"]</p>
+    }
+    @if (ViewData["Total"] != null)
+    {
+        <p>Итог: @ViewData["Total"]</p>
+    }
+    @if (ViewData["Shortfall"] != null)
+    {
+        <p style="color:red;">Недостаточно средств: @ViewData["Shortfall"]</p>
+    }
+    <form method="get">
+        <label for="history-month">Месяц истории </label>
+        <input type="month" id="history-month" name="month" value="@ViewData["HistoryMonth"]" />
+        <button type="submit">Показать</button> <a asp-page="/Index">Все месяцы</a>
+    </form>
+    @foreach (var entry in Model.History)
+    {
+        <p>Доход: @entry.income, Прочие расходы: @entry.expenses,  Накопления: @entry.savings, Остаток: @entry.Remaining, Дата: @entry.CreatedAt</p>
+        @if (entry.foodExpenses.HasValue)
+        {
+            <p>Расходы на еду: @entry.foodExpenses</p>
+        }
+        @if (entry.transportExpenses.HasValue)
+        {
+            <p>Расходы на транспорт: @entry.transportExpenses</p>
+        }
+        <p>Дата расчёта: @entry.CreatedAt.ToString("dd.MM.yyyy HH:mm") UTC</p>
+    }
+</div>
