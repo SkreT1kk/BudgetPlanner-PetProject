@@ -1,0 +1,15 @@
+@page
+@model EditModel
+@Model.Entry?.income
+
+<form method="post">
+    <input type="hidden" asp-for="Entry.id" />
+    <input type="number" asp-for="Entry.expenses"/>
+    <input type="number" asp-for="Entry.savings" />
+    <input type="number" asp-for="Entry.foodExpenses" />
+    <input type="number" asp-for="Entry.transportExpenses" />
+    <input type="number" asp-for="Entry.income"/>
+    <div asp-validation-summary="All"></div>
+
+    <button type="submit">Сохранить</button>
+</form>

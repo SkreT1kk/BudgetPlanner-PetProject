@@ -89,4 +89,15 @@ public class IndexModel : PageModel
         }
         History = query.OrderByDescending(e => e.CreatedAt).ToList();
     }
+    
+    public IActionResult OnPostDelete(int id)
+    {
+        var entryToDelete = _context.BudgetEntries.FirstOrDefault(e => e.id == id);
+        if (entryToDelete != null)
+        {
+            _context.BudgetEntries.Remove(entryToDelete);
+            _context.SaveChanges();
+        }
+        return RedirectToPage();
+    }
 }
