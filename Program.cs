@@ -5,6 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddControllers(); // Добавляем поддержку контроллеров
 
 builder.Services.AddDbContext<BudgetPlanerWeb.Data.BudgetContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("BudgetDb"))); // использование SQLite в качестве базы данных
@@ -28,4 +29,5 @@ app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
 
+app.MapControllers(); // Добавляем маршрутизацию для контроллеров
 app.Run();
